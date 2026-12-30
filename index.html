@@ -1,58 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FirstPrinciples Lab | Business Tools & Curated AI Stack</title>
-    <meta name="description" content="Free pricing & profit sensitivity simulators, curated AI automation tools, and systems thinking frameworks for modern builders.">
-    <style>
-        :root {
-            --bg: #0b1120;
-            --card: #131c31;
-            --text: #f1f5f9;
-            --muted: #94a3b8;
-            --accent: #38bdf8;
-            --gold: #f59e0b;
-            --border: #1e293b;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
-        .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-        header { border-bottom: 1px solid var(--border); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-        .logo { font-size: 1.35rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
-        nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 0.95rem; font-weight: 500; transition: 0.2s; }
-        nav a:hover { color: var(--text); }
-        .hero { text-align: center; padding: 55px 15px 35px; }
-        .badge { display: inline-block; background: rgba(56, 189, 248, 0.12); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px; }
-        .hero h1 { font-size: 2.3rem; margin-bottom: 14px; line-height: 1.25; }
-        .hero p { color: var(--muted); max-width: 660px; margin: 0 auto 26px; font-size: 1.05rem; }
-        .btn { display: inline-block; background: var(--accent); color: #0b1120; padding: 11px 22px; border-radius: 8px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
-        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
-        .btn-gold { background: var(--gold); color: #0b1120; }
-        .btn-outline { background: transparent; border: 1px solid #334155; color: var(--text); }
-        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-        .section { margin-top: 50px; }
-        .section-header { margin-bottom: 20px; }
-        .section-header h2 { font-size: 1.45rem; margin-bottom: 4px; }
-        .section-header p { color: var(--muted); font-size: 0.92rem; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px; }
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-        .calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 15px; margin-bottom: 20px; }
-        label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
-        input { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid #334155; background: #0b1120; color: var(--text); font-size: 1rem; }
-        input:focus { outline: none; border-color: var(--accent); }
-        .result-panel { background: #0b1120; border: 1px solid #1e293b; border-radius: 8px; padding: 18px; margin-top: 18px; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px; text-align: center; }
-        .res-item span { display: block; font-size: 0.82rem; color: var(--muted); }
-        .res-item strong { font-size: 1.5rem; color: var(--accent); }
-        .tool-tag { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-bottom: 8px; display: block; }
-        .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
-        .card p.desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
-        footer { text-align: center; margin-top: 65px; padding-top: 25px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FirstPrinciples Lab | Business Tools & Curated AI Stack</title>
+<style>
+:root { --bg: #0b1120; --card: #131c31; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --gold: #f59e0b; --border: #1e293b; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
+.container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+header { border-bottom: 1px solid var(--border); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.logo { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 0.95rem; font-weight: 500; }
+.hero { text-align: center; padding: 50px 15px 30px; }
+.badge { display: inline-block; background: rgba(56, 189, 248, 0.12); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px; }
+.hero h1 { font-size: 2.2rem; margin-bottom: 14px; }
+.hero p { color: var(--muted); max-width: 660px; margin: 0 auto 24px; }
+.btn { display: inline-block; background: var(--accent); color: #0b1120; padding: 11px 22px; border-radius: 8px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; font-size: 0.95rem; }
+.btn-gold { background: var(--gold); color: #0b1120; }
+.btn-outline { background: transparent; border: 1px solid #334155; color: var(--text); }
+.section { margin-top: 45px; }
+.section-header { margin-bottom: 18px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 15px; margin-bottom: 20px; }
+label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+input { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid #334155; background: #0b1120; color: var(--text); font-size: 1rem; }
+.result-panel { background: #0b1120; border: 1px solid #1e293b; border-radius: 8px; padding: 18px; margin-top: 18px; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px; text-align: center; }
+.res-item span { display: block; font-size: 0.82rem; color: var(--muted); }
+.res-item strong { font-size: 1.5rem; color: var(--accent); }
+.tool-tag { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; font-weight: 700; margin-bottom: 8px; display: block; }
+.card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.card p.desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+footer { text-align: center; margin-top: 60px; padding-top: 25px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
+</style>
 </head>
 <body>
-
 <div class="container">
     <header>
         <div class="logo">FirstPrinciples Lab</div>
@@ -62,7 +46,6 @@
             <a href="#stack">Curated AI Stack</a>
         </nav>
     </header>
-
     <section class="hero">
         <span class="badge">First-Principles Thinking & Leverage</span>
         <h1>Make Smarter Decisions. Build High-Margin Systems.</h1>
@@ -70,50 +53,28 @@
         <a href="#simulator" class="btn">Run Free Profit Simulator</a>
         <a href="#playbooks" class="btn btn-gold" style="margin-left: 10px;">Explore Playbooks</a>
     </section>
-
     <section id="simulator" class="section">
         <div class="section-header">
             <h2>1. Pricing & Net Profit Sensitivity Simulator</h2>
             <p>Type any numbers below to see real-time net profit impact when you raise your prices.</p>
         </div>
         <div class="card">
-            <div class="calc-inputs">
-                <div>
-                    <label>Current Unit Price ($)</label>
-                    <input type="number" id="price" value="100" oninput="simProfit()">
+            <form oninput="var p=+price.value||0,c=+cost.value||0,v=+vol.value||0,i=(+inc.value||0)/100,cp=(p-c)*v,np=(p*(1+i)-c)*v,j=cp>0?((np-cp)/cp)*100:0;curProfit.textContent='$'+Math.round(cp).toLocaleString();newProfit.textContent='$'+Math.round(np).toLocaleString();jumpPct.textContent=(j>=0?'+':'')+j.toFixed(1)+'%';newProfitLabel.textContent='New Monthly Profit (+'+(i*100).toFixed(0)+'% Price)';">
+                <div class="calc-inputs">
+                    <div><label>Current Unit Price ($)</label><input type="number" id="price" value="100"></div>
+                    <div><label>Unit Cost ($)</label><input type="number" id="cost" value="60"></div>
+                    <div><label>Monthly Sales Volume</label><input type="number" id="vol" value="500"></div>
+                    <div><label>Price Increase Test (%)</label><input type="number" id="inc" value="15"></div>
                 </div>
-                <div>
-                    <label>Unit Cost ($)</label>
-                    <input type="number" id="cost" value="60" oninput="simProfit()">
+                <button type="button" class="btn" onclick="this.form.dispatchEvent(new Event('input'))">Simulate Net Profit Impact</button>
+                <div class="result-panel">
+                    <div class="res-item"><span>Current Monthly Profit</span><strong id="curProfit">$20,000</strong></div>
+                    <div class="res-item"><span id="newProfitLabel">New Monthly Profit (+15% Price)</span><strong id="newProfit" style="color: #4ade80;">$27,500</strong></div>
+                    <div class="res-item"><span>Net Profit Jump</span><strong id="jumpPct" style="color: var(--gold);">+37.5%</strong></div>
                 </div>
-                <div>
-                    <label>Monthly Sales Volume</label>
-                    <input type="number" id="vol" value="500" oninput="simProfit()">
-                </div>
-                <div>
-                    <label>Price Increase Test (%)</label>
-                    <input type="number" id="inc" value="15" oninput="simProfit()">
-                </div>
-            </div>
-            <button type="button" class="btn" onclick="simProfit()">Simulate Net Profit Impact</button>
-
-            <div class="result-panel">
-                <div class="res-item">
-                    <span>Current Monthly Profit</span>
-                    <strong id="curProfit">$20,000</strong>
-                </div>
-                <div class="res-item">
-                    <span id="newProfitLabel">New Monthly Profit (+15% Price)</span>
-                    <strong id="newProfit" style="color: #4ade80;">$27,500</strong>
-                </div>
-                <div class="res-item">
-                    <span>Net Profit Jump</span>
-                    <strong id="jumpPct" style="color: var(--gold);">+37.5%</strong>
-                </div>
-            </div>
+            </form>
         </div>
     </section>
-
     <section id="playbooks" class="section">
         <div class="section-header">
             <h2>2. Premium Systems & Decision Playbooks</h2>
@@ -134,7 +95,6 @@
             </div>
         </div>
     </section>
-
     <section id="stack" class="section">
         <div class="section-header">
             <h2>3. Curated High-Leverage Software Stack</h2>
@@ -161,26 +121,10 @@
             </div>
         </div>
     </section>
-
     <footer>
         <p>© 2026 FirstPrinciples Lab. Built for clarity, leverage, and independent thinkers.</p>
         <p style="margin-top: 6px;">Affiliate Disclosure: Some links above are partner links. We may earn a commission at no extra cost to you.</p>
     </footer>
 </div>
-
-<script>
-    function simProfit() {
-var price = parseFloat(document.getElementById('price').value) || 0;
-var cost = parseFloat(document.getElementById('cost').value) || 0;
-var vol = parseFloat(document.getElementById('vol').value) || 0;
-var inc = (parseFloat(document.getElementById('inc').value) || 0) / 100;
-var curProfit = (price - cost) * vol;
-var newPrice = price * (1 + inc);
-var newProfit = (newPrice - cost) * vol;
-var jump = curProfit > 0 ? (((newProfit - curProfit) / curProfit) * 100) : 0;
-document.getElementById('newProfitLabel').innerText = 'New Monthly Profit (+' + (inc * 100).toFixed(0) + '% Price)';
-document.getElementById('curProfit').innerText = '$' + Math.round(curProfit).toLocaleString();
-document.getElementById('newProfit').innerText = '$' + Math.round(newProfit).toLocaleString();
-document.getElementById('jumpPct').innerText = (jump >= 0 ? '+' : '') + jump.toFixed(1) + '%';
-}
-window.onload = simProfit;
+</body>
+</html>

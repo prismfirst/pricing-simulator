@@ -170,3 +170,17 @@
 
 <script>
     function simProfit() {
+var price = parseFloat(document.getElementById('price').value) || 0;
+var cost = parseFloat(document.getElementById('cost').value) || 0;
+var vol = parseFloat(document.getElementById('vol').value) || 0;
+var inc = (parseFloat(document.getElementById('inc').value) || 0) / 100;
+var curProfit = (price - cost) * vol;
+var newPrice = price * (1 + inc);
+var newProfit = (newPrice - cost) * vol;
+var jump = curProfit > 0 ? (((newProfit - curProfit) / curProfit) * 100) : 0;
+document.getElementById('newProfitLabel').innerText = 'New Monthly Profit (+' + (inc * 100).toFixed(0) + '% Price)';
+document.getElementById('curProfit').innerText = '$' + Math.round(curProfit).toLocaleString();
+document.getElementById('newProfit').innerText = '$' + Math.round(newProfit).toLocaleString();
+document.getElementById('jumpPct').innerText = (jump >= 0 ? '+' : '') + jump.toFixed(1) + '%';
+}
+window.onload = simProfit;

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PrismLogic | First-Principles Business Tools & Curated AI Stack</title>
+    <title>FirstPrinciples Lab | Business Tools & Curated AI Stack</title>
     <meta name="description" content="Free pricing & profit sensitivity simulators, curated AI automation tools, and systems thinking frameworks for modern builders.">
     <style>
         :root {
@@ -41,6 +41,7 @@
         .calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 15px; margin-bottom: 20px; }
         label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
         input { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid #334155; background: #0b1120; color: var(--text); font-size: 1rem; }
+        input:focus { outline: none; border-color: var(--accent); }
         .result-panel { background: #0b1120; border: 1px solid #1e293b; border-radius: 8px; padding: 18px; margin-top: 18px; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px; text-align: center; }
         .res-item span { display: block; font-size: 0.82rem; color: var(--muted); }
         .res-item strong { font-size: 1.5rem; color: var(--accent); }
@@ -54,7 +55,7 @@
 
 <div class="container">
     <header>
-        <div class="logo">PrismLogic</div>
+        <div class="logo">FirstPrinciples Lab</div>
         <nav>
             <a href="#simulator">Profit Simulator</a>
             <a href="#playbooks">Digital Playbooks</a>
@@ -70,32 +71,31 @@
         <a href="#playbooks" class="btn btn-gold" style="margin-left: 10px;">Explore Playbooks</a>
     </section>
 
-    <!-- 1. Free Interactive Business Tool -->
     <section id="simulator" class="section">
         <div class="section-header">
             <h2>1. Pricing & Net Profit Sensitivity Simulator</h2>
-            <p>See why raising prices by 10% beats cutting prices every time—test your numbers below.</p>
+            <p>Type any numbers below to see real-time net profit impact when you raise your prices.</p>
         </div>
         <div class="card">
             <div class="calc-inputs">
                 <div>
                     <label>Current Unit Price ($)</label>
-                    <input type="number" id="price" value="100">
+                    <input type="number" id="price" value="100" oninput="simProfit()">
                 </div>
                 <div>
                     <label>Unit Cost ($)</label>
-                    <input type="number" id="cost" value="60">
+                    <input type="number" id="cost" value="60" oninput="simProfit()">
                 </div>
                 <div>
                     <label>Monthly Sales Volume</label>
-                    <input type="number" id="vol" value="500">
+                    <input type="number" id="vol" value="500" oninput="simProfit()">
                 </div>
                 <div>
                     <label>Price Increase Test (%)</label>
-                    <input type="number" id="inc" value="15">
+                    <input type="number" id="inc" value="15" oninput="simProfit()">
                 </div>
             </div>
-            <button class="btn" onclick="simProfit()">Simulate Net Profit Impact</button>
+            <button type="button" class="btn" onclick="simProfit()">Simulate Net Profit Impact</button>
 
             <div class="result-panel">
                 <div class="res-item">
@@ -103,7 +103,7 @@
                     <strong id="curProfit">$20,000</strong>
                 </div>
                 <div class="res-item">
-                    <span>New Monthly Profit (+15% Price)</span>
+                    <span id="newProfitLabel">New Monthly Profit (+15% Price)</span>
                     <strong id="newProfit" style="color: #4ade80;">$27,500</strong>
                 </div>
                 <div class="res-item">
@@ -114,7 +114,6 @@
         </div>
     </section>
 
-    <!-- 2. Digital Products (Gumroad / Stripe Monetization) -->
     <section id="playbooks" class="section">
         <div class="section-header">
             <h2>2. Premium Systems & Decision Playbooks</h2>
@@ -125,20 +124,17 @@
                 <span class="tool-tag">Digital Vault • Instant Download</span>
                 <h3>The First-Principles Negotiation & Pricing Playbook</h3>
                 <p class="desc">Learn how to escape price wars, structure high-margin offers, and spot hidden business traps using 30+ mental models.</p>
-                <!-- Replace # with your Gumroad product URL -->
-                <a href="#" class="btn btn-gold">Get Instant Access ($24) →</a>
+                <a href="#" class="btn btn-gold">Get Instant Access ($19) →</a>
             </div>
             <div class="card">
                 <span class="tool-tag">AI Workflow Kit • Notion + Prompts</span>
                 <h3>Solopreneur AI Automation & Research Engine</h3>
                 <p class="desc">50+ structured prompts for market analysis, automated content synthesis, and zero-overhead digital asset building.</p>
-                <!-- Replace # with your Gumroad product URL -->
                 <a href="#" class="btn btn-gold">Download Kit ($19) →</a>
             </div>
         </div>
     </section>
 
-    <!-- 3. Curated Stack (Affiliate Commission Monetization) -->
     <section id="stack" class="section">
         <div class="section-header">
             <h2>3. Curated High-Leverage Software Stack</h2>
@@ -149,25 +145,28 @@
                 <span class="tool-tag">Digital Storefront</span>
                 <h3>Gumroad / Lemon Squeezy</h3>
                 <p class="desc">Sell digital playbooks, templates, and software globally with zero monthly fees and automatic tax handling.</p>
-                <!-- Replace # with your Affiliate Link -->
                 <a href="#" class="btn btn-outline">Try Free →</a>
             </div>
             <div class="card">
                 <span class="tool-tag">AI Research & Writing</span>
                 <h3>Claude / Perplexity Pro</h3>
                 <p class="desc">Deep reasoning and real-time market research assistants that cut analysis time by 80%.</p>
-                <!-- Replace # with your Affiliate Link -->
                 <a href="#" class="btn btn-outline">Explore Tool →</a>
             </div>
             <div class="card">
                 <span class="tool-tag">Workflow Automation</span>
                 <h3>Make.com / n8n</h3>
                 <p class="desc">Connect your forms, spreadsheets, and AI agents visually without writing complex backend servers.</p>
-                <!-- Replace # with your Affiliate Link -->
                 <a href="#" class="btn btn-outline">Start Automating →</a>
             </div>
         </div>
     </section>
 
     <footer>
-        <p>© 2026 PrismLogic. Built for clarity, leverage, and independent thinkers.</p>
+        <p>© 2026 FirstPrinciples Lab. Built for clarity, leverage, and independent thinkers.</p>
+        <p style="margin-top: 6px;">Affiliate Disclosure: Some links above are partner links. We may earn a commission at no extra cost to you.</p>
+    </footer>
+</div>
+
+<script>
+    function simProfit() {
